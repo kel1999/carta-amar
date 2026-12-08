@@ -342,9 +342,12 @@ $('#aentrar').addEventListener('click',async()=>{
   const c=$('#aclave').value.trim(); if(!c) return;
   $('#alerr').textContent='Revisando…';
   try{const d=await api({accion:'ver',clave:c});
-    if(d.error==='clave'){$('#alerr').textContent='Clave incorrecta.';return}
+    if(d.error==='sinclave'){
+      if(c.length<6){$('#alerr').textContent='Primera vez: crea una clave de al menos 6 caracteres.';return}
+      const d2=await api({accion:'crear',clave:c}); if(d2.error){$('#alerr').textContent='No se pudo crear la clave.';return}
+    } else if(d.error==='clave'){$('#alerr').textContent='Clave incorrecta.';return}
     clave=c;try{localStorage.setItem('amar-clave',c)}catch(e){}
-    $('#alerr').textContent='';$('#aclave').value='';cargar(d);modoAdmin()}
+    $('#alerr').textContent='';$('#aclave').value='';refrescar();modoAdmin()}
   catch(e){$('#alerr').textContent='No hay conexión. Intenta de nuevo.'}
 });
 $('#asalir').addEventListener('click',salir);

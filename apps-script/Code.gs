@@ -2,7 +2,8 @@
  * Carta Amar Rooftop: guarda el estado del "Modo local".
  * - GET  -> devuelve { platos, dia, local } (público, lo lee la carta).
  * - POST -> cambia el estado; exige la clave guardada en Propiedades del script (CLAVE).
- * Para cambiar la clave: Configuración del proyecto > Propiedades del script > CLAVE.
+ * La primera vez, la clave se crea desde el Modo local de la carta.
+ * Para cambiarla: Configuración del proyecto > Propiedades del script > CLAVE.
  */
 var KEY = 'estado';
 
@@ -26,8 +27,16 @@ function doGet() {
 function doPost(e) {
   var b;
   try { b = JSON.parse(e.postData.contents); } catch (err) { return salida_({ error: 'datos' }); }
-  var clave = PropertiesService.getScriptProperties().getProperty('CLAVE');
-  if (!clave || String(b.clave || '') !== clave) {
+  var props = PropertiesService.getScriptProperties();
+  var clave = props.getProperty('CLAVE');
+  if (!clave) {
+    // Primera vez: la primera clave que se ingresa en el Modo local queda como clave del local.
+    var nueva = String(b.clave || '');
+    if (b.accion !== 'crear' || nueva.length < 6) return salida_({ error: 'sinclave' });
+    props.setProperty('CLAVE', nueva);
+    clave = nueva;
+  }
+  if (String(b.clave || '') !== clave) {
     Utilities.sleep(800);
     return salida_({ error: 'clave' });
   }

@@ -3,7 +3,7 @@
 "whatsapp": "51989342226",
 "direccion": "Urb. Villa del Mar Q-9, Ilo",
 "taper": 1.00,
-"api": "",
+"api": "https://script.google.com/macros/s/AKfycbyhJEmFq2WfimxsunZyg_x0t1Q0AjaUkPZS6PglDTJMAV6pTv7lsJs9l_DR4YY3QguB/exec",
 "categorias": [
 {"id":"entradas","nombre":"Entradas","platos":[
 {"n":"Tartar de lomo fino","p":38.50,"d":"Lomo de primera, crudo, aliñado con alcaparras, oliva extra virgen, mostaza Dijon, ají limo y ají amarillo, sobre tuétano de res al horno."},
