@@ -98,7 +98,7 @@
 {"n":"Arroz con leche","p":22.5,"d":""},
 {"n":"Brownie de chocolate con helado","p":26.5,"d":""}
 ]},
-{"id":"cocteles","nombre":"Cócteles","sinTaper":true,"platos":[
+{"id":"cocteles","grupo":"Bebidas","nombre":"Cócteles","sinTaper":true,"platos":[
 {"n":"Pisco sour","p":24.0,"d":""},
 {"n":"Maracuyá sour","p":24.0,"d":""},
 {"n":"Fresa sour","p":24.0,"d":""},
@@ -130,7 +130,7 @@
 {"n":"Apple vodka","p":16.0,"d":"Jugo natural de manzana y vodka."},
 {"n":"Verano ice","p":16.0,"d":""}
 ]},
-{"id":"cervezas","nombre":"Cervezas","sinTaper":true,"platos":[
+{"id":"cervezas","grupo":"Bebidas","nombre":"Cervezas","sinTaper":true,"platos":[
 {"n":"Pilsen 620 ml","p":12.0,"d":"Solo para mayores de 18."},
 {"n":"Cusqueña trigo 620 ml","p":12.0,"d":"Solo para mayores de 18."},
 {"n":"Cusqueña negra 620 ml","p":11.0,"d":"Solo para mayores de 18."},
@@ -140,7 +140,7 @@
 {"n":"7 Vidas","p":16.5,"d":"Artesanal: Mango, Doble IPA, Pale Ale, Oxapampa, American Red o Maíz morado. Indica cuál en la especificación."},
 {"n":"Delirium Red","p":35.0,"d":"Importada."}
 ]},
-{"id":"vinos","nombre":"Vinos y sangrías","sinTaper":true,"platos":[
+{"id":"vinos","grupo":"Bebidas","nombre":"Vinos y sangrías","sinTaper":true,"platos":[
 {"n":"Sangría de la casa","p":20.0,"d":"Vino blanco, maracuyá, fresas y hielo."},
 {"n":"Sangría vasca (vaso)","p":19.5,"d":"Vino tinto, jugo de naranja, fruta picada y hielo."},
 {"n":"Blume Verdejo (blanco)","p":65.0,"d":""},
@@ -150,7 +150,7 @@
 {"n":"Los Árboles Malbec","p":75.0,"d":""},
 {"n":"Diablo Dark Red (Maule)","p":95.0,"d":""}
 ]},
-{"id":"cafes","nombre":"Cafés y calientes","sinTaper":true,"platos":[
+{"id":"cafes","grupo":"Bebidas","nombre":"Cafés y calientes","sinTaper":true,"platos":[
 {"n":"Café espresso","p":6.0,"d":""},
 {"n":"Café espresso moca","p":8.0,"d":""},
 {"n":"Café americano","p":8.5,"d":""},
@@ -167,7 +167,7 @@
 {"n":"Café punch","p":21.0,"d":""},
 {"n":"Café boom","p":22.5,"d":"El coñac tiene un aliado."}
 ]},
-{"id":"bebidas","nombre":"Jugos y bebidas","sinTaper":true,"platos":[
+{"id":"bebidas","grupo":"Bebidas","nombre":"Jugos y bebidas","sinTaper":true,"platos":[
 {"n":"Jarra de chicha morada","p":20.0,"d":"Chicha morada de la casa."},
 {"n":"Jarra de limonada","p":19.5,"d":""},
 {"n":"Jarra de maracuyá","p":19.0,"d":""},
