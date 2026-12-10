@@ -36,6 +36,7 @@ header{position:relative;overflow:hidden;padding:26px 16px 22px;text-align:cente
 header svg.lv{position:absolute;width:190px;height:190px;color:var(--leaf);opacity:.22;pointer-events:none}
 .logo{width:min(210px,56vw);height:auto;position:relative;display:block;margin:0 auto}
 .tag{font-family:'Kaushan Script',cursive;color:var(--pink);font-size:22px;margin:8px 0 2px;position:relative}
+.lema{color:var(--ink);font-size:15px;font-style:italic;font-weight:600;line-height:1.35;max-width:330px;margin:6px auto 0;position:relative}
 .sub{color:var(--mut);font-size:14px;margin:0;position:relative}
 .mode{position:relative;display:inline-flex;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
 .mode button{border:0;background:none;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px}
@@ -132,6 +133,7 @@ legend,label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
   <svg class="lv" style="left:58%;bottom:-120px;transform:rotate(20deg) scale(.7)"><use href="#leaf"/></svg>
   <button type="button" class="adm" id="admBtn" hidden>Modo local</button>
   <img class="logo" src="logo.webp" alt="Amar Rooftop, Restaurante Pizzería" width="360" height="315">
+  <p class="lema">“El amor por la comida en AMAR, siempre es un buen punto de partida”</p>
   <p class="tag">Elige, pide y listo</p>
   <p class="sub">Arma tu pedido aquí y envíalo por WhatsApp. Te confirmamos al toque.</p>
   <div class="mode" role="group" aria-label="Tipo de pedido">
@@ -450,7 +452,7 @@ async function guardarPlato(id,cambio){
 }
 function apply(){
   render(); upd();
-  if(!$('#admin').hidden && !$('#alist').contains(document.activeElement)) adminList();
+  if(!$('#admin').hidden && !(document.activeElement&&document.activeElement.matches('#alist input'))) adminList();
 }
 function modoAdmin(){
   const on=!!clave; $('#alogin').hidden=on; $('#abody').hidden=!on;
