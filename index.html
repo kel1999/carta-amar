@@ -37,6 +37,7 @@ header svg.lv{position:absolute;width:190px;height:190px;color:var(--leaf);opaci
 .logo{width:min(210px,56vw);height:auto;position:relative;display:block;margin:0 auto}
 .tag{font-family:'Kaushan Script',cursive;color:var(--pink);font-size:22px;margin:8px 0 2px;position:relative}
 .lema{color:var(--ink);font-size:15px;font-style:italic;font-weight:600;line-height:1.35;max-width:330px;margin:6px auto 0;position:relative}
+.oculta{-webkit-text-security:disc;text-security:disc}
 .sub{color:var(--mut);font-size:14px;margin:0;position:relative}
 .mode{position:relative;display:inline-flex;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
 .mode button{border:0;background:none;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px}
@@ -163,7 +164,7 @@ legend,label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
     <div class="ph2"><h2 id="at">Modo local</h2><button type="button" class="x" data-close="admin" aria-label="Cerrar">×</button></div>
     <div id="alogin">
       <p class="note">Ingresa la clave del local para editar la carta.</p>
-      <div class="f" style="margin-top:0"><label for="aclave">Clave</label><input id="aclave" type="password" autocomplete="current-password"></div>
+      <div class="f" style="margin-top:0"><label for="aclave">Clave</label><input id="aclave" type="text" name="amar-acceso-local" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" class="oculta"></div>
       <button type="button" class="send" id="aentrar" style="background:var(--tealbg);min-height:48px;font-size:16px">Entrar</button>
       <p class="err" id="alerr" aria-live="polite"></p>
     </div>
@@ -508,7 +509,7 @@ $('#lines').addEventListener('input',e=>{const i=e.target.closest('[data-esp]');
 
 function abrirReserva(){setMode('Reserva');$('#sheet').hidden=false;document.body.style.overflow='hidden';sheet();$('#err').textContent=''}
 document.querySelectorAll('[data-resv]').forEach(b=>b.addEventListener('click',abrirReserva));
-function abrirLocal(){modoAdmin();$('#admin').hidden=false;document.body.style.overflow='hidden'}
+function abrirLocal(){$('#aclave').value='';$('#alerr').textContent='';modoAdmin();$('#admin').hidden=false;document.body.style.overflow='hidden'}
 $('#accLocal').addEventListener('click',abrirLocal);
 
 fetch('menu.json').then(r=>r.json()).then(data=>{
