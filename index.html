@@ -425,7 +425,7 @@ function adminList(){
       <div class="seg">${[['disponible','Disponible',''],['agotado','Agotado hoy','ag'],['oculto','Oculto','oc']].map(([v,l,k])=>`<button type="button" class="${k}" data-ae="${v}" data-id="${p.id}" aria-pressed="${e===v}">${l}</button>`).join('')}</div></div>`}).join('');
   }).join('')||'<p class="empty">Ningún plato coincide.</p>';
 }
-let clave='';try{clave=localStorage.getItem('amar-clave')||''}catch(e){}
+let clave='';try{localStorage.removeItem('amar-clave')}catch(e){}
 async function api(body){
   const r=await fetch(M.api,body?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}:{cache:'no-store'});
   return r.json();
@@ -458,7 +458,7 @@ function modoAdmin(){
   const on=!!clave; $('#alogin').hidden=on; $('#abody').hidden=!on;
   if(on){$('#anota').value=cfg.nota||'';$('#apausa').checked=!!cfg.pausado;$('#atap').value=taperP().toFixed(2);$('#aok').textContent='';adminList()}
 }
-function salir(){clave='';try{localStorage.removeItem('amar-clave')}catch(e){}modoAdmin()}
+function salir(){clave='';modoAdmin()}
 $('#aentrar').addEventListener('click',async()=>{
   const c=$('#aclave').value.trim(); if(!c) return;
   $('#alerr').textContent='Revisando…';
@@ -467,7 +467,7 @@ $('#aentrar').addEventListener('click',async()=>{
       if(c.length<6){$('#alerr').textContent='Primera vez: crea una clave de al menos 6 caracteres.';return}
       const d2=await api({accion:'crear',clave:c}); if(d2.error){$('#alerr').textContent='No se pudo crear la clave.';return}
     } else if(d.error==='clave'){$('#alerr').textContent='Clave incorrecta.';return}
-    clave=c;try{localStorage.setItem('amar-clave',c)}catch(e){}
+    clave=c;
     $('#alerr').textContent='';$('#aclave').value='';refrescar();modoAdmin()}
   catch(e){$('#alerr').textContent='No hay conexión. Intenta de nuevo.'}
 });
@@ -496,7 +496,7 @@ document.addEventListener('click',e=>{
 $('#chips').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();irA(a.dataset.sec)});
 $('#q').addEventListener('input',render);
 $('#openCart').addEventListener('click',()=>{$('#sheet').hidden=false;document.body.style.overflow='hidden';sheet()});
-function closeAll(){$('#sheet').hidden=true;$('#admin').hidden=true;document.body.style.overflow=''}
+function closeAll(){if(!$('#admin').hidden)clave='';$('#sheet').hidden=true;$('#admin').hidden=true;document.body.style.overflow=''}
 $('#close').addEventListener('click',closeAll);
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeAll()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
@@ -517,7 +517,7 @@ fetch('menu.json').then(r=>r.json()).then(data=>{
   for(const id of Object.keys(st.c)) if(!byId[id]) delete st.c[id];
   $('#dir').textContent=M.restaurante+' · '+M.direccion;
   render(); setMode(st.m); upd(); aviso(); refrescar();
-  const showAdm=()=>{$('#admBtn').hidden=!(clave||location.hash==='#local')};showAdm();
+  const showAdm=()=>{$('#admBtn').hidden=location.hash!=='#local'};showAdm();
   addEventListener('hashchange',()=>{showAdm();if(location.hash==='#local')abrirLocal()});
   if(location.hash==='#local') abrirLocal();
 }).catch(()=>{$('#menu').innerHTML='<p class="empty">No se pudo cargar la carta. Recarga la página.</p>'});
